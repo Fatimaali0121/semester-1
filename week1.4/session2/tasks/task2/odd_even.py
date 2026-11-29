@@ -17,8 +17,10 @@ def odd_even(lstIntegers):
         list: A list containing [odd_count, even_count].
     """
 
-    # Complete your code here
-
+    # Complete your code here 
+    even = [i for i in lstIntegers if i % 2 == 0  ]
+    odd = [i for i in lstIntegers if i % 2 != 0 ]
+    return [len(odd), len(even)]
 
 # Check if correct output is produced
 print(odd_even([1, 2, 3, 4, 5]))  # Output: [3, 2]

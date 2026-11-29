@@ -21,6 +21,30 @@ def most_frequent_string(votes):
     # Hint 1: You can complete this task with for loops or comprehensions 
     # Hint 2: Think about the properties of the various collection-types
 
+    # 1. To handle empty votes list.
+    if votes == []:
+        return None, None
+
+    # 2. Set up variabels to keep track of the highest voted item.
+    highest_voted_item = ""
+    highest_votes  = 0
+
+    # 3. Check each unique item in the list
+    elements = set(votes)
+
+    for i in elements:
+        votes_count = votes.count(i)
+
+        if votes_count > highest_votes:
+            highest_votes = votes_count
+            highest_voted_item = [i]
+        elif votes_count == highest_votes:
+            highest_voted_item.append(i)
+
+    return highest_voted_item, highest_votes
+
+
+
 
 fruit = ['date', 'apple', 'cherry', 'date', 'apple', 'apple', 'elderberry',
          'date', 'elderberry', 'elderberry', 'date', 'banana']
@@ -30,25 +54,7 @@ names = ['Jesy', 'Leigh-Anne', 'Perrie', 'Leigh-Anne', 'Jade',
          'Leigh-Anne', 'Jade', 'Jesy', 'Jade', 'Perrie', 'Jade',
          'Jade', 'Jesy', 'Perrie', 'Perrie', 'Jade', 'Leigh-Anne',
          'Jesy', 'Jesy', 'Perrie', 'Jesy']
-
-fruits_count = set(fruit)
-for i in fruits_count:
-    print(f"There is {fruit.count(i)} duplicates of {i}")
-    
-duplicates = {}
-names_count = set(names)
-for i in names_count:
-    print(f"There is {names.count(i)} duplicates of {i}")
-    duplicates[i]=names.count(i)
-
-print(duplicates)
-
-
-
-
-
-
-
+chocolate = ['dark', 'dark', 'white', 'milk', 'milk', 'milk', 'milk', 'white', 'dark', 'dark']
 
 
 # Check if correct output is produced
@@ -59,3 +65,6 @@ print(most_frequent_string([]))             # (None, None)
 # If completed, you could update the function to return all items that tie for the
 # highest count in a list, e.g  (['apples', 'bananas'], 9). If there is no
 # tie, return a single string and a value as usual, e.g ('apples, 9).
+
+# Check if correct output is produced
+print(most_frequent_string(chocolate))     #(['dark', 'milk'], 4)
