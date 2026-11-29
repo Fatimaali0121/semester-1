@@ -33,6 +33,9 @@ print(circle_area(2, 3.142))
 import math 
 
 def circle_area(radius, pi=math.pi):  
+    """
+    returens the area of the circle 
+    """
     # complete the code here
     area = pi * radius * radius
     return area
