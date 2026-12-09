@@ -65,3 +65,12 @@ CREATE TABLE reviews (
     comment    TEXT,                      -- optional, may be NULL
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
+
+-- Task 2
+-- a)
+INSERT INTO customers (customer_id, name, email)
+VALUES (1, 'Fatima Ali', 'FatimaAli@gmail.com');
+
+-- c)
+INSERT INTO orders (order_id, customer_id, restaurant_id, driver_id)
+VALUES (1, 1, 1, 1);
