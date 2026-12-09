@@ -71,6 +71,27 @@ CREATE TABLE reviews (
 INSERT INTO customers (customer_id, name, email)
 VALUES (1, 'Fatima Ali', 'FatimaAli@gmail.com');
 
+INSERT INTO customers (customer_id, name, email)
+VALUES (1, 'Sara Ali', 'SaraAli@gmail.com');
+
+-- b)
+INSERT INTO customers (customer_id, name)
+VALUES (2, 'Sara Sami');
+
 -- c)
+PRAGMA foreign_keys = ON;
 INSERT INTO orders (order_id, customer_id, restaurant_id, driver_id)
 VALUES (1, 1, 1, 1);
+
+-- d)
+INSERT INTO reviews (review_id, order_id, rating)
+VALUES (1, 1, 7);
+
+-- e)
+INSERT INTO customers (name, email)
+VALUES ('Fatima juma Ali', 'FatimaAli@gmail.com');
+
+
+-- extra: did this just to check the fact of the primary key is self-incrementing
+INSERT INTO customers (name, email)
+VALUES ('Fatima juma', 'FatimaJuma@gmail.com');
